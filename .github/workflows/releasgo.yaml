@@ -1,12 +1,9 @@
 name: Build and release
 
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: "Release version, for example v0.1.0"
-        required: true
-        type: string
+  push:
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -27,13 +24,13 @@ jobs:
       - name: Build Linux binary
         run: |
           mkdir -p dist
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/goapp-linux-amd64 .
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/myapp-linux-amd64 .
 
-      - name: Create GitHub Release and upload binary
+      - name: Create versioned release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
+          VERSION: v0.1.${{ github.run_number }}
         run: |
-          gh release create "$VERSION" dist/goapp-linux-amd64 \
+          gh release create "$VERSION" dist/myapp-linux-amd64 \
             --title "$VERSION" \
             --generate-notes
