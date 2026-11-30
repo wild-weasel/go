@@ -27,13 +27,13 @@ jobs:
       - name: Build Linux binary
         run: |
           mkdir -p dist
-          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/myapp-linux-amd64 .
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/goapp-linux-amd64 .
 
       - name: Create GitHub Release and upload binary
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
-          gh release create "$VERSION" dist/myapp-linux-amd64 \
+          gh release create "$VERSION" dist/goapp-linux-amd64 \
             --title "$VERSION" \
             --generate-notes
